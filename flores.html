@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feliz San Valentín 🌺</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+height:100vh;
+background:radial-gradient(circle at center,#1a1a1a,#0d0d0d);
+color:white;
+display:flex;
+flex-direction:column;
+align-items:center;
+overflow:hidden;
+}
+
+/* TEXTO ARRIBA */
+.mensaje{
+margin-top:50px;
+text-align:center;
+font-size:48px;
+font-weight:700;
+letter-spacing:1px;
+text-shadow:0 10px 30px rgba(0,0,0,0.8);
+}
+
+/* CONTENEDOR FLORES */
+.flores{
+flex:1;
+display:flex;
+justify-content:center;
+align-items:center;
+gap:120px;
+}
+
+/* DALIA CONTENEDOR */
+.dalia{
+position:relative;
+width:300px;
+height:380px;
+display:flex;
+flex-direction:column;
+align-items:center;
+}
+
+/* CABEZA DE FLOR */
+.flower-head{
+position:relative;
+width:260px;
+height:260px;
+}
+
+/* PETALOS */
+.petal{
+position:absolute;
+width:50px;
+height:120px;
+border-radius:50% 50% 40% 40%;
+top:50%;
+left:50%;
+transform-origin:center -40px;
+filter:drop-shadow(0 6px 8px rgba(0,0,0,0.4));
+}
+
+/* TALLO */
+.stem{
+width:10px;
+height:170px; /* más alto */
+background:linear-gradient(to bottom,#2f5d2f,#163316);
+border-radius:6px;
+margin-top:-40px; /* más pegado a la flor */
+box-shadow:0 8px 15px rgba(0,0,0,0.6);
+}
+
+
+/* HOJAS */
+.leaf{
+position:absolute;
+width:70px;
+height:35px;
+background:linear-gradient(to right,#2f5d2f,#163316);
+border-radius:70% 0 70% 0;
+top:230px; /* más arriba, más cerca de la flor */
+}
+
+
+.leaf.left{
+left:100px;
+transform:rotate(-30deg);
+}
+
+.leaf.right{
+right:100px;
+transform:scaleX(-1) rotate(-30deg);
+}
+</style>
+</head>
+<body>
+
+<div class="mensaje">
+Feliz San Valentín amor 💖<br>
+Te amo muchísimo 🌺
+</div>
+
+<div class="flores" id="flores"></div>
+
+<audio autoplay loop>
+  <source src="musica2.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+function crearDalia(color1,color2){
+
+let dalia=document.createElement("div");
+dalia.className="dalia";
+
+let head=document.createElement("div");
+head.className="flower-head";
+
+/* CAPAS CON ESCALA */
+let layers=5;
+
+for(let l=0;l<layers;l++){
+
+let petalCount=28 - l*4;
+let scale=1 - l*0.12;
+
+for(let i=0;i<petalCount;i++){
+
+let petal=document.createElement("div");
+petal.className="petal";
+
+petal.style.background=
+`linear-gradient(to bottom, ${color1}, ${color2})`;
+
+let rotation=(360/petalCount)*i + (l*5);
+
+petal.style.transform=
+`translate(-50%,-50%) rotate(${rotation}deg) scale(${scale})`;
+
+head.appendChild(petal);
+}
+}
+
+dalia.appendChild(head);
+
+/* TALLO */
+let stem=document.createElement("div");
+stem.className="stem";
+dalia.appendChild(stem);
+
+/* HOJAS */
+let leafL=document.createElement("div");
+leafL.className="leaf left";
+
+let leafR=document.createElement("div");
+leafR.className="leaf right";
+
+dalia.appendChild(leafL);
+dalia.appendChild(leafR);
+
+return dalia;
+}
+
+let cont=document.getElementById("flores");
+
+cont.appendChild(crearDalia("#c9184a","#800f2f"));
+cont.appendChild(crearDalia("#ff8fab","#ff4d6d"));
+cont.appendChild(crearDalia("#ffd60a","#f4c430"));
+cont.appendChild(crearDalia("#9d4edd","#5a189a"));
+
+</script>
+
+</body>
+</html>
